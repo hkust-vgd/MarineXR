@@ -366,39 +366,3 @@ body {
 }
 
 .carousel-card.hidden { display: none; }
-
-/* avatar items */
-.avatar-group {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0px; /* overlap avatars */
-    margin-top: 8px;
-}
-
-.avatar {
-    display: inline-block;
-    border-radius: 50%;
-    border: 3px solid #222;
-    overflow: hidden;
-    width: 48px;
-    height: 48px;
-    margin-left: -12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    transition: transform 0.2s, z-index 0.2s;
-    position: relative;
-    z-index: 1;
-}
-
-.avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.avatar:hover {
-    transform: translateY(-12px) scale(1.08);
-    z-index: 10;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-}
