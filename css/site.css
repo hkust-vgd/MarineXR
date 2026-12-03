@@ -19,6 +19,7 @@ body {
   /* background: radial-gradient(1200px 800px at 15% 10%, rgba(34, 197, 94, 0.14), transparent 55%),
     radial-gradient(900px 600px at 80% 15%, rgba(59, 130, 246, 0.14), transparent 60%),
     var(--mxr-bg); */
+  background-color: hsl(215, 70%, 70%);
   color: var(--mxr-text);
   margin: 0;
   transition: background-color 0.25s ease; /* This makes the color change smooth */
@@ -26,6 +27,15 @@ body {
   -webkit-user-select: none; /* Safari */
   -ms-user-select: none;     /* IE 10 and 11 */
   user-select: none;         /* Standard syntax */
+}
+
+/* Full-viewport school. The canvas is transparent and sits under the page. */
+.marine-school {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
 }
 
 .text-secondary {
@@ -87,6 +97,43 @@ body {
   font-weight: 600;
 }
 
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.85rem;
+  padding: 0.16rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(7, 10, 16, 0.45);
+  flex-shrink: 0;
+}
+
+.mode-toggle__btn {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.mode-toggle__btn:hover,
+.mode-toggle__btn:focus {
+  color: #fff;
+}
+
+.mode-toggle__btn.is-active {
+  background: #fff;
+  color: #0b1220;
+}
+
+.mode-toggle__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .nav-cta {
   border-radius: 999px;
   padding-left: 0.9rem;
@@ -95,8 +142,16 @@ body {
 
 .hero {
   position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
   min-height: clamp(560px, 88vh, 900px);
   overflow: clip;
+}
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-video {
@@ -120,15 +175,16 @@ body {
 
 .hero-content {
   position: relative;
-  padding-top: clamp(4rem, 10vh, 7rem);
-  padding-bottom: clamp(3rem, 8vh, 5rem);
+  width: 100%;
+  padding-top: 2.75rem;
+  padding-bottom: 4.5rem;
 }
 
 .hero-kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.01em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffe14a;
 }
 
 .hero-lead {

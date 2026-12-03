@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MarineAR — Learning Cards</title>
+    <meta name="description"
+          content="MarineAR turns physical marine learning cards into a mobile AR study: 3D species, a virtual vault, and a voice AI assistant." />
+
+    <link rel="preload" as="image" href="imgs/marinear/card-back.png" />
+    <link rel="preload" as="image" href="imgs/marinear/card-n009.png" />
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/site.css" rel="stylesheet" />
+    <link href="css/marinear.css" rel="stylesheet" />
+
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+</head>
+
+<body class="page-marinear">
+    <canvas id="marine-school" class="marine-school" aria-hidden="true"></canvas>
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+
+    <header class="site-nav">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="MarineXR home">
+                    <img src="imgs/MarineXR_icon.png" width="28" height="28" alt="MarineXR logo" />
+                    <span class="brand-title">MarineXR</span>
+                </a>
+                <div class="mode-toggle" role="group" aria-label="Choose VR or AR">
+                    <a class="mode-toggle__btn" href="index.html">VR</a>
+                    <a class="mode-toggle__btn is-active" href="marinear.html" aria-current="page">AR</a>
+                </div>
+
+                <button class="navbar-toggler ms-auto"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#nav"
+                        aria-controls="nav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" href="#design">Design</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#session">Session</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#demo">Demo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#collection">Habitats</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#samples">Card &amp; app</a></li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-sm btn-primary nav-cta" href="index.html#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="top" class="mar-hero">
+        <div class="mar-hero__glow" aria-hidden="true"></div>
+        <div class="container">
+            <div class="mar-hero-grid">
+                <div class="mar-copy">
+                <div class="mar-title">
+                    <p class="mar-kicker mb-2">Education AR Web App</p>
+                    <h1 class="mb-0">Scan a card.<br>Study in AR.</h1>
+                    <p class="mar-lead mt-4 mb-0">
+                        MarineAR is an AI-powered learning platform that turns a physical card into a mobile study.
+                        A learner scans the card, inspects a 3D model, reads a short species account, keeps the organism
+                        in a personal vault, and continues out loud with an AI assistant.
+                    </p>
+                </div>
+
+                <div class="mar-actions">
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a class="btn btn-primary btn-lg" href="#demo">Watch the demonstration</a>
+                        <a class="btn btn-outline-light btn-lg" href="#collection">Browse the collection</a>
+                    </div>
+                    <div class="hero-badges mt-4 d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill">Scan to learn</span>
+                        <span class="badge rounded-pill">3D species</span>
+                        <span class="badge rounded-pill">Virtual vault</span>
+                        <span class="badge rounded-pill">Voice-to-voice AI</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="mar-stage">
+                    <div class="card-stage">
+                        <div class="card-rig" id="cardRig">
+                            <div class="card-shadow" id="cardShadow" aria-hidden="true"></div>
+                            <div class="play-card play-card--rear">
+                                <img src="imgs/marinear/card-back.png"
+                                     width="720"
+                                     height="1024"
+                                     alt="Back of a MarineAR card, with the MarineXR mark and a scan code" />
+                            </div>
+                            <div class="play-card play-card--front">
+                                <div class="play-card__spin" id="cardSpin">
+                                    <div class="play-card__face play-card__face--front">
+                                        <img id="cardFrontImg"
+                                             src="imgs/marinear/card-n009.png"
+                                             width="720"
+                                             height="1024"
+                                             alt="Marine XR card N009, green turtle Chelonia mydas, phylum Chordata" />
+                                    </div>
+                                    <div class="play-card__face play-card__face--back">
+                                        <img src="imgs/marinear/card-back.png"
+                                             width="720"
+                                             height="1024"
+                                             alt="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="card-now" id="cardNow" aria-live="polite">
+                        <span class="phylum phylum--chordata" id="cardPhylum">Chordata</span>
+                        <span class="card-now__zh" id="cardZh">綠海龜</span>
+                        <span class="card-now__latin" id="cardLatin">Chelonia mydas</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="main">
+        <section id="design" class="section-pad">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="h1 mb-3">The learning design</h2>
+                    <p class="mar-intro">
+                        The project moves study past a static sheet and a one-way explanation. Students explore a species,
+                        collect it, question it, and connect it with what they already hold. AR makes an unfamiliar body
+                        concrete. The chatbot answers the question the learner actually asks. The vault gives a reason to
+                        come back. Together, the cards become a knowledge network each student builds, revisits, and extends.
+                    </p>
+                </div>
+
+                <div class="row g-3 g-lg-4 mt-1">
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <article class="card glass-card principle-card h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Constructivist</p>
+                                <h3 class="h5">Build a network</h3>
+                                <p class="text-secondary mb-0">
+                                    Learners assemble their own picture of a species, then return to it as later cards connect.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <article class="card glass-card principle-card h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Inquiry-based</p>
+                                <h3 class="h5">Ask in your own words</h3>
+                                <p class="text-secondary mb-0">
+                                    Voice-to-voice chat supports self-directed questions and a personalised explanation.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <article class="card glass-card principle-card h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Multimodal</p>
+                                <h3 class="h5">Several ways in</h3>
+                                <p class="text-secondary mb-0">
+                                    The printed card, the 3D model, the written account, and spoken dialogue describe the same organism.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <article class="card glass-card principle-card h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Game-based</p>
+                                <h3 class="h5">Keep what you find</h3>
+                                <p class="text-secondary mb-0">
+                                    The virtual vault rewards repeat visits, sustained attention, and exploration a learner chooses.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="session" class="section-pad section-dark">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="h1 mb-3">A session with a card</h2>
+                    <p class="mar-intro mb-0">
+                        MarineAR takes the existing AR-card web app onto the phone. The mobile application is where a
+                        session runs, from the printed card to a conversation.
+                    </p>
+                </div>
+
+                <ol class="mar-steps mt-4">
+                    <li>
+                        <article class="card glass-card step-card">
+                            <div class="card-body">
+                                <span class="step-card__num">01</span>
+                                <h3 class="h5">Scan</h3>
+                                <p class="text-secondary mb-0">The phone recognizes the physical card and opens that species.</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card glass-card step-card">
+                            <div class="card-body">
+                                <span class="step-card__num">02</span>
+                                <h3 class="h5">See</h3>
+                                <p class="text-secondary mb-0">A 3D model shows a body plan that a flat photograph only implies.</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card glass-card step-card">
+                            <div class="card-body">
+                                <span class="step-card__num">03</span>
+                                <h3 class="h5">Read</h3>
+                                <p class="text-secondary mb-0">A short account covers the name, the group, where it lives, and its status.</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card glass-card step-card">
+                            <div class="card-body">
+                                <span class="step-card__num">04</span>
+                                <h3 class="h5">Keep</h3>
+                                <p class="text-secondary mb-0">The organism joins a personal virtual vault the learner can reopen.</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card glass-card step-card">
+                            <div class="card-body">
+                                <span class="step-card__num">05</span>
+                                <h3 class="h5">Ask</h3>
+                                <p class="text-secondary mb-0">A voice conversation with the AI chatbot follows the learner’s own question.</p>
+                            </div>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="demo" class="section-pad">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="h1 mb-2">Demonstration</h2>
+                </div>
+
+                <div class="row g-4 align-items-center mt-1">
+                    <div class="col-12 col-lg-8">
+                        <div class="mar-demo video-frame">
+                            <video controls
+                                   playsinline
+                                   preload="metadata"
+                                   width="1080"
+                                   height="1920"
+                                   aria-label="MarineAR demonstration">
+                                <source src="media/marinear-demo.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="card glass-card">
+                            <div class="card-body">
+                                <p class="card-eyebrow">In a session</p>
+                                <ul class="list-unstyled mb-0 text-secondary">
+                                    <li class="mb-2"><span class="text-body">Recognize</span> the printed card and open the species</li>
+                                    <li class="mb-2"><span class="text-body">Study</span> the model beside the short account</li>
+                                    <li class="mb-0"><span class="text-body">Continue</span> by saving it and asking out loud</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="collection" class="section-pad section-dark">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="h1 mb-3">Four habitats, one collection</h2>
+                    <p class="mar-intro">
+                        The first theme is marine and freshwater life. These four sets follow the same shores, reefs,
+                        and deep water as the MarineXR expedition. Open a sheet to see every card in that habitat.
+                    </p>
+                </div>
+
+                <div class="row g-3 g-lg-4 mt-1">
+                    <div class="col-12 col-lg-6">
+                        <article class="card glass-card habitat-card habitat-card--mangrove h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Level 1</p>
+                                <h3 class="h4">Mangrove and Mudflats</h3>
+                                <p class="text-secondary">
+                                    Sheltered intertidal soft shores, often near tropical estuaries. Mangroves store carbon,
+                                    shelter fish, prawns, and crabs, and hold the mud with prop roots. Aerial roots, salt
+                                    secretion, and live seedlings let them persist in waterlogged, salty ground.
+                                </p>
+                                <button class="poster-open"
+                                        type="button"
+                                        data-poster="imgs/marinear/habitat-mangrove.png"
+                                        data-alt="Level 1 card sheet, Mangrove and Mudflats, with the habitat introduction and the species cards in the set.">
+                                    <img src="imgs/marinear/habitat-mangrove.png"
+                                         width="1024"
+                                         height="727"
+                                         alt=""
+                                         loading="lazy" />
+                                    <span class="poster-open__label">View full card set</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <article class="card glass-card habitat-card habitat-card--boulder h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Level 2</p>
+                                <h3 class="h4">Boulder Shore</h3>
+                                <p class="text-secondary">
+                                    Rocky shores change sharply with the tide and the weather. The boulder shore below the
+                                    HKUST campus is gentler: large stones on coarse sand. Barnacles, chitons, and limpets
+                                    take the rock. Anemones and urchins use the sediment caught between boulders.
+                                </p>
+                                <button class="poster-open"
+                                        type="button"
+                                        data-poster="imgs/marinear/habitat-boulder.png"
+                                        data-alt="Level 2 card sheet, Boulder Shore, with the habitat introduction and the species cards in the set.">
+                                    <img src="imgs/marinear/habitat-boulder.png"
+                                         width="1024"
+                                         height="727"
+                                         alt=""
+                                         loading="lazy" />
+                                    <span class="poster-open__label">View full card set</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <article class="card glass-card habitat-card habitat-card--coral h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Level 3</p>
+                                <h3 class="h4">Coral Communities</h3>
+                                <p class="text-secondary">
+                                    Subtidal corals grow in shallow, sunlit water that stays covered at low tide. They depend
+                                    on light for the algae in their tissues. Branching, massive, and encrusting colonies
+                                    shelter fish, molluscs, echinoderms, and crustaceans. In Hong Kong they sit mainly in
+                                    clearer, sheltered water, hard corals and soft corals together.
+                                </p>
+                                <button class="poster-open"
+                                        type="button"
+                                        data-poster="imgs/marinear/habitat-coral.png"
+                                        data-alt="Level 3 card sheet, Subtidal Habitats and coral communities, with the habitat introduction and the species cards in the set.">
+                                    <img src="imgs/marinear/habitat-coral.png"
+                                         width="1024"
+                                         height="727"
+                                         alt=""
+                                         loading="lazy" />
+                                    <span class="poster-open__label">View full card set</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <article class="card glass-card habitat-card habitat-card--deep h-100">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Level 4</p>
+                                <h3 class="h4">The Deep Sea</h3>
+                                <p class="text-secondary">
+                                    Below about 200 m, where sunlight ends, the habitat runs from the continental slope to
+                                    the abyssal plain: dark, cold, under pressure, and short of food. It still holds
+                                    bioluminescent fishes, crustaceans, echinoderms, and soft-bodied animals. At hydrothermal
+                                    vents, chemosynthetic bacteria support tube worms, vent crabs, and mussels.
+                                </p>
+                                <button class="poster-open"
+                                        type="button"
+                                        data-poster="imgs/marinear/habitat-deepsea.png"
+                                        data-alt="Level 4 card sheet, The Deep-sea, with the habitat introduction and the species cards in the set.">
+                                    <img src="imgs/marinear/habitat-deepsea.png"
+                                         width="1024"
+                                         height="727"
+                                         alt=""
+                                         loading="lazy" />
+                                    <span class="poster-open__label">View full card set</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <p class="partner-note mt-4 mb-0">
+                    The sheets carry the MarineXR partners printed on them: HKUST Department of Ocean Science and the
+                    Division of Integrative Systems and Design, CUHK School of Life Sciences, and HKBU Department of Biology.
+                </p>
+            </div>
+        </section>
+
+        <section id="samples" class="section-pad">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="h1 mb-3">The card and the app</h2>
+                    <p class="mar-intro">
+                        The printed card carries the name, the group, and a short account. The phone adds the model,
+                        the vault, and a way to ask about the card in front of you.
+                    </p>
+                </div>
+
+                <div class="feature-board mt-4">
+                    <h3 class="h4 feature-board__title">On the card</h3>
+                    <div class="feature-map feature-map--card" data-callouts>
+                        <div class="feature-map__notes feature-map__notes--left">
+                            <article class="note note--right" id="note-cn" data-callout="cn">
+                                <h4>Chinese name</h4>
+                                <p>The everyday name, printed first so a learner can say it.</p>
+                            </article>
+                            <article class="note note--right" id="note-sn" data-callout="sn">
+                                <h4>Scientific name</h4>
+                                <p>The Latin species name, set directly under the common name.</p>
+                            </article>
+                            <article class="note note--right" id="note-account" data-callout="account">
+                                <h4>Account</h4>
+                                <p>A short description on the lower half of the card.</p>
+                            </article>
+                        </div>
+                        <div class="feature-map__visual">
+                            <div class="mock3d">
+                                <div class="mock-spin">
+                                    <img src="imgs/marinear/card-n009.png"
+                                         width="720"
+                                         height="1024"
+                                         alt="A learning card shown at an angle, with the name at the top, the photograph in the middle, and the account below." />
+                                    <button class="hotspot" type="button" data-callout="cn" style="left:11%;top:8%" aria-controls="note-cn" aria-expanded="false">
+                                        <span class="visually-hidden">Chinese name</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="sn" style="left:11%;top:16%" aria-controls="note-sn" aria-expanded="false">
+                                        <span class="visually-hidden">Scientific name</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="phylum" style="left:90%;top:9.5%" aria-controls="note-phylum" aria-expanded="false">
+                                        <span class="visually-hidden">Phylum</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="photo" style="left:82%;top:30%" aria-controls="note-photo" aria-expanded="false">
+                                        <span class="visually-hidden">Photograph</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="account" style="left:9%;top:66%" aria-controls="note-account" aria-expanded="false">
+                                        <span class="visually-hidden">Account</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="habitat" style="left:86%;top:86%" aria-controls="note-habitat" aria-expanded="false">
+                                        <span class="visually-hidden">Habitat</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="callout-slot" hidden></div>
+                        </div>
+                        <div class="feature-map__notes feature-map__notes--right">
+                            <article class="note note--left" id="note-phylum" data-callout="phylum">
+                                <h4>Phylum</h4>
+                                <p>A color tag for the group the organism belongs to.</p>
+                            </article>
+                            <article class="note note--left" id="note-photo" data-callout="photo">
+                                <h4>Photograph</h4>
+                                <p>The field photo the 3D model is built from.</p>
+                            </article>
+                            <article class="note note--left" id="note-habitat" data-callout="habitat">
+                                <h4>Habitat</h4>
+                                <p>Where the species lives, kept as its own line at the foot of the card.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <h3 class="h4 feature-board__title">In the app</h3>
+                    <div class="feature-map" data-callouts>
+                        <div class="feature-map__notes feature-map__notes--left">
+                            <article class="note note--right" id="note-menu" data-callout="menu">
+                                <h4>Habitat menu</h4>
+                                <p>Switch the set of cards you are scanning.</p>
+                            </article>
+                            <article class="note note--right" id="note-model" data-callout="model">
+                                <h4>3D model</h4>
+                                <p>The animal lifts off the printed card in the camera view.</p>
+                            </article>
+                            <article class="note note--right" id="note-chat" data-callout="chat">
+                                <h4>Chat</h4>
+                                <p>Open a conversation about the card you are holding.</p>
+                            </article>
+                        </div>
+                        <div class="feature-map__visual">
+                            <div class="mock-phone">
+                                <div class="mock-spin">
+                                    <img src="imgs/marinear/app-screen.png"
+                                         width="1024"
+                                         height="1024"
+                                         alt="The MarineAR app on a phone: a habitat menu, a card with a 3D animal, fact pins, and a chat box." />
+                                    <button class="hotspot" type="button" data-callout="menu" style="left:40%;top:13.5%" aria-controls="note-menu" aria-expanded="false">
+                                        <span class="visually-hidden">Habitat menu</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="tools" style="left:72%;top:17%" aria-controls="note-tools" aria-expanded="false">
+                                        <span class="visually-hidden">Collection tools</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="model" style="left:40%;top:46%" aria-controls="note-model" aria-expanded="false">
+                                        <span class="visually-hidden">3D model</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="pins" style="left:74%;top:37%" aria-controls="note-pins" aria-expanded="false">
+                                        <span class="visually-hidden">Fact pins</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="chat" style="left:25%;top:75%" aria-controls="note-chat" aria-expanded="false">
+                                        <span class="visually-hidden">Chat</span>
+                                    </button>
+                                    <button class="hotspot" type="button" data-callout="ask" style="left:52%;top:89%" aria-controls="note-ask" aria-expanded="false">
+                                        <span class="visually-hidden">Ask</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="callout-slot" hidden></div>
+                        </div>
+                        <div class="feature-map__notes feature-map__notes--right">
+                            <article class="note note--left" id="note-tools" data-callout="tools">
+                                <h4>Collection tools</h4>
+                                <p>Share the species, save it to the vault, or open help.</p>
+                            </article>
+                            <article class="note note--left" id="note-pins" data-callout="pins">
+                                <h4>Fact pins</h4>
+                                <p>Short labels attached to parts of the model.</p>
+                            </article>
+                            <article class="note note--left" id="note-ask" data-callout="ask">
+                                <h4>Ask</h4>
+                                <p>Type a question, or speak it, then send.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="next" class="section-pad section-dark">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-12 col-lg-7">
+                        <h2 class="h1 mb-3">Beyond this theme</h2>
+                        <p class="mar-intro">
+                            Marine and freshwater organisms are the first collection. The same card, vault, and conversation
+                            are planned for other disciplines, so a learner can explore, keep, and question knowledge the
+                            same way in a new subject.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <a class="btn btn-primary" href="index.html">MarineXR VR experience</a>
+                            <a class="btn btn-outline-light" href="index.html#contact">Contact the leads</a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5">
+                        <div class="card glass-card">
+                            <div class="card-body">
+                                <p class="card-eyebrow">Themes</p>
+                                <ul class="theme-list">
+                                    <li class="is-now">Now · Marine &amp; freshwater</li>
+                                    <li>Robotics</li>
+                                    <li>Engineering</li>
+                                    <li>Economics</li>
+                                    <li>Business</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="footer-rule my-5" />
+                <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+                    <span>© <span id="year"></span> MarineAR · part of MarineXR</span>
+                    <span>HKUST Ocean Science · Integrative Systems and Design</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="poster-dialog" id="posterDialog" aria-label="Card sheet">
+        <div class="poster-dialog__frame">
+            <button class="poster-dialog__close" id="posterClose" type="button" aria-label="Close card sheet">×</button>
+            <img id="posterImg" alt="" />
+        </div>
+    </dialog>
+
+    <script src="js/marinear.js"></script>
+    <script type="module" src="js/marine-school.js"></script>
+</body>
+</html>

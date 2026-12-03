@@ -14,6 +14,7 @@
 </head>
 
 <body>
+    <canvas id="marine-school" class="marine-school" aria-hidden="true"></canvas>
     <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 
     <header class="site-nav">
@@ -23,8 +24,12 @@
                     <img src="imgs/MarineXR_icon.png" width="28" height="28" alt="MarineXR logo" />
                     <span class="brand-title">MarineXR</span>
                 </a>
+                <div class="mode-toggle" role="group" aria-label="Choose VR or AR">
+                    <a class="mode-toggle__btn is-active" href="index.html" aria-current="page">VR</a>
+                    <a class="mode-toggle__btn" href="marinear.html">AR</a>
+                </div>
 
-                <button class="navbar-toggler"
+                <button class="navbar-toggler ms-auto"
                         type="button"
                         data-bs-toggle="collapse"
                         data-bs-target="#nav"
@@ -65,14 +70,12 @@
         <div class="hero-overlay"></div>
 
         <div class="container hero-content">
-            <div class="row align-items-end">
+            <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-8">
-                    <div class="mb-3">
-                        <p class="hero-kicker mb-1">Educational VR Game</p>
-                        <h1 class="display-4 fw-semibold mb-0">Explore Marine Ecosystems In Extended Reality</h1>
-                    </div>
+                    <p class="hero-kicker mb-2">Educational VR Game</p>
+                    <h1 class="display-4 fw-semibold mb-0">Explore Marine Ecosystems In Extended Reality</h1>
 
-                    <p class="lead hero-lead">
+                    <p class="lead hero-lead mt-4 mb-0">
                         A level-based VR learning adventure across intertidal shores, coral reefs, and the deep sea—powered by an
                         AI learning companion we call <span class="text-emphasis">Marine GPT</span>.
                     </p>
@@ -361,6 +364,23 @@
             </div>
         </section>
 
+        <section id="continue" class="section-pad">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-12 col-lg-7">
+                        <h2 class="h1 mb-3">Continue with the cards</h2>
+                        <p class="text-secondary mb-0">
+                            The same habitats continue as cards you can scan: a 3D species, a short account, a personal vault,
+                            and a voice conversation.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <a class="btn btn-primary" href="marinear.html">MarineAR cards</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="section-pad section-dark">
             <div class="container">
                 <div class="row g-4 align-items-center">
@@ -535,15 +555,15 @@
             observer.observe(galleryEl);
         });
 
-        window.addEventListener('scroll', () => {
-            // Calculate how far the user has scrolled as a percentage
-            const scrollPercent = window.scrollY / (document.body.offsetHeight - window.innerHeight);
-
-            // Start at Lightness 80% (Light Blue) and go down to 20% (Dark Blue)
+        const paintSeaDepth = () => {
+            const range = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = range > 0 ? window.scrollY / range : 0;
             const lightness = 70 - (scrollPercent * 50);
-
             document.body.style.backgroundColor = `hsl(215, 70%, ${lightness}%)`;
-        });
+        };
+        window.addEventListener("scroll", paintSeaDepth, { passive: true });
+        paintSeaDepth();
     </script>
+    <script type="module" src="js/marine-school.js"></script>
 </body>
 </html>
