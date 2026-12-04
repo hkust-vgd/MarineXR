@@ -65,11 +65,11 @@
 }
 
 .mar-hero h1 {
-  font-size: clamp(2.35rem, 4.4vw, 3.7rem);
-  line-height: 1.05;
+  font-size: clamp(1.7rem, 2.15vw + 0.85rem, 2.85rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   font-weight: 600;
-  max-width: 14ch;
+  max-width: 18em;
 }
 
 .mar-lead {
@@ -167,13 +167,17 @@
 }
 
 .card-now {
-  width: min(100%, 500px);
+  width: 100%;
+  max-width: 500px;
   margin: 0.35rem 0 0 auto;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
+  justify-content: center;
   gap: 0.45rem 0.7rem;
   min-height: 1.8rem;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .card-now__zh {
@@ -643,7 +647,7 @@
   }
 
   .mar-hero h1 {
-    max-width: 14ch;
+    max-width: none;
   }
 
   .mar-hero-grid {
@@ -661,22 +665,23 @@
 
   .mar-stage {
     order: 2;
-    width: 100%;
+    width: min(100%, 500px);
+    margin-inline: auto;
   }
 
   .mar-actions {
     order: 3;
   }
 
-  .card-rig,
   .card-now {
-    margin-left: auto;
-    margin-right: auto;
+    margin-top: 4.75rem;
   }
 
   .card-rig {
     height: 470px;
     margin-top: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .mar-steps {
@@ -768,6 +773,10 @@
 @media (max-width: 575.98px) {
   .card-rig {
     height: 420px;
+  }
+
+  .card-now {
+    margin-top: 3.75rem;
   }
 
   .play-card--front {
